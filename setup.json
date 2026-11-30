@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 3,
+  "name": "Working With Markdown",
+  "folder": "training-markdown",
+  "repoUrl": "https://github.com/databankimx/training-markdown.git",
+  "branch": "main",
+  "baseDirectory": "C:\\Development\\training",
+  "runTests": true,
+  "installs": {
+    "notepadPlusPlus": { "install": true, "required": false, "description": "Notepad++, a simple text editor for viewing files.", "winget": "Notepad++.Notepad++" },
+    "git": {
+      "install": true,
+      "required": true,
+      "description": "Git, used to download and update this tutorial's code.",
+      "winget": "Git.Git"
+    },
+    "powershell7": {
+      "install": true,
+      "required": false,
+      "description": "PowerShell 7, the shell that runs this tutorial's scripts.",
+      "pinned": "7",
+      "winget": "Microsoft.PowerShell"
+    },
+    "node": {
+      "install": true,
+      "required": true,
+      "description": "Node.js 24 or newer, used by the lesson runner and its npm packages.",
+      "pinned": "24",
+      "orNewer": true,
+      "winget": "OpenJS.NodeJS.LTS"
+    },
+    "vscode": {
+      "install": true,
+      "required": false,
+      "description": "Visual Studio Code, the editor used in this tutorial, with its extensions.",
+      "pinned": "1",
+      "winget": "Microsoft.VisualStudioCode",
+      "extensions": []
+    },
+    "buildTools": {
+      "install": false,
+      "required": false,
+      "description": "Visual Studio Build Tools with the C++ workload, for native builds."
+    },
+    "vcRuntime": {
+      "install": true,
+      "required": true,
+      "description": "Visual C++ runtime, needed by Node.js and the Electron lesson runner."
+    }
+  },
+  "steps": [
+    {
+      "name": "Lesson runner packages",
+      "type": "npm",
+      "folder": "lesson-runner",
+      "command": "ci",
+      "requires": [
+        "node"
+      ]
+    },
+    {
+      "name": "Lesson runner tests",
+      "type": "npm-run",
+      "folder": "lesson-runner",
+      "script": "test",
+      "runTests": true,
+      "requires": [
+        "node"
+      ]
+    }
+  ],
+  "launch": {
+    "ide": "vscode",
+    "kind": "electron",
+    "folder": "lesson-runner"
+  }
+}
